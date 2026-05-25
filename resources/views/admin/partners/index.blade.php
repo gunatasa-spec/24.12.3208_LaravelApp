@@ -120,11 +120,35 @@
         <p>Kelola data partner event dengan mudah</p>
     </div>
 
+    <form action="{{ route('partners.index') }}" method="GET" class="flex items-center gap-3">
+        <input type="text" name="search" value="{{ old('search', $search ?? '') }}" placeholder="Cari partner..."
+            class="rounded-2xl border px-4 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <button type="submit" class="rounded-2xl bg-slate-800 px-5 py-2 text-white font-bold hover:bg-slate-900">
+            Cari
+        </button>
+    </form>
+
     <a href="{{ route('partners.create') }}" class="add-btn">
         + Tambah Partner
     </a>
 
 </div>
+
+@if(session('success'))
+    <div class="mb-6 rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-emerald-700">
+        {{ session('success') }}
+    </div>
+@endif
+
+@if($errors->any())
+    <div class="mb-6 rounded-2xl bg-yellow-50 border border-yellow-200 p-4 text-yellow-700">
+        <ul class="list-disc pl-5">
+            @foreach($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
 
 <div class="container">
 

@@ -25,4 +25,23 @@ class Event extends Model
     {
         return $this->belongsTo(Category::class);
     }
+
+    public function getPosterUrlAttribute()
+    {
+        if ($this->poster_path) {
+            if (str_starts_with($this->poster_path, 'http')) {
+                return $this->poster_path;
+            }
+
+            if (file_exists(public_path($this->poster_path))) {
+                return asset($this->poster_path);
+            }
+
+            if (file_exists(storage_path('app/public/'.$this->poster_path))) {
+                return asset('storage/'.$this->poster_path);
+            }
+        }
+
+        return asset('assets/concert.png');
+    }
 }

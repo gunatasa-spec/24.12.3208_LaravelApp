@@ -7,11 +7,15 @@ use App\Models\Partner;
 
 class PartnerController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $partners = Partner::all();
+        $search = $request->query('search');
 
-        return view('admin.partners.index', compact('partners'));
+        $partners = Partner::when($search, function ($query, $search) {
+            return $query->where('name', 'LIKE', "%{$search}%");
+        })->get();
+
+        return view('admin.partners.index', compact('partners', 'search'));
     }
 
     public function create()
@@ -21,23 +25,22 @@ class PartnerController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'name' => 'required',
-            'logo_url' => 'required|image'
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'logo_url' => 'required|image|mimes:jpg,jpeg,png,svg|max:2048',
         ]);
 
         $file = $request->file('logo_url');
-
         $filename = time().'.'.$file->getClientOriginalExtension();
-
         $file->move(public_path('uploads'), $filename);
 
         Partner::create([
-            'name' => $request->name,
-            'logo_url' => $filename
+            'name' => $validated['name'],
+            'logo_url' => $filename,
         ]);
 
-        return redirect('/admin/partners');
+        return redirect()->route('partners.index')
+            ->with('success', 'Partner berhasil ditambahkan.');
     }
 
     public function edit($id)
@@ -51,30 +54,32 @@ class PartnerController extends Controller
     {
         $partner = Partner::findOrFail($id);
 
-        $partner->name = $request->name;
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'logo_url' => 'nullable|image|mimes:jpg,jpeg,png,svg|max:2048',
+        ]);
 
-        if($request->hasFile('logo_url')){
+        $partner->name = $validated['name'];
 
+        if ($request->hasFile('logo_url')) {
             $file = $request->file('logo_url');
-
             $filename = time().'.'.$file->getClientOriginalExtension();
-
             $file->move(public_path('uploads'), $filename);
-
             $partner->logo_url = $filename;
         }
 
         $partner->save();
 
-        return redirect('/admin/partners');
+        return redirect()->route('partners.index')
+            ->with('success', 'Partner berhasil diperbarui.');
     }
 
     public function destroy($id)
     {
         $partner = Partner::findOrFail($id);
-
         $partner->delete();
 
-        return redirect('/admin/partners');
+        return redirect()->route('partners.index')
+            ->with('success', 'Partner berhasil dihapus.');
     }
 }

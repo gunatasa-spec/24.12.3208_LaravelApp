@@ -61,6 +61,22 @@
 
     </div>
 
+    <!-- Kategori Platform -->
+    <section id="categories" class="mb-16 text-center">
+        <h3 class="text-2xl font-bold mb-4">Kategori Event di AmikomEventHub</h3>
+        <p class="text-slate-500 max-w-2xl mx-auto mb-6">
+            Platform kami mendukung berbagai kategori event, mulai dari musik, teknologi, workshop, sampai komunitas.
+            Temukan kategori favoritmu dan pesan tiket dengan cepat.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+            @foreach($categories as $cat)
+                <span class="px-4 py-2 rounded-full bg-slate-100 text-slate-700 font-medium">
+                    {{ $cat->name }}
+                </span>
+            @endforeach
+        </div>
+    </section>
+
     <!-- GRID -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
@@ -130,9 +146,9 @@
             <div class="group bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl overflow-hidden">
 
                 <div class="relative aspect-[3/4]">
-                    <img src="{{ $event->image ? asset('storage/'.$event->image) : 'https://placehold.co/200x600' }}"
+<img src="{{ $event->poster_url }}"
                          class="w-full h-full object-cover">
-
+                    
                     <div class="absolute top-4 left-4 bg-white px-3 py-1 text-xs font-bold text-indigo-600 rounded">
                         {{ $event->category->name ?? 'Tanpa Kategori' }}
                     </div>
@@ -152,7 +168,7 @@
                             Rp {{ number_format($event->price, 0, ',', '.') }}
                         </span>
 
-                        <a href="{{ url('event/'.$event->id) }}" class="text-indigo-600">
+                        <a href="{{ route('event.show', $event) }}" class="text-indigo-600">
                             Detail
                         </a>
                     </div>
@@ -167,6 +183,40 @@
 
     </div>
 
+</section>
+
+<!-- Partners -->
+<section id="partners" class="max-w-7xl mx-auto px-6 py-20">
+    <div class="text-center mb-12">
+        <h2 class="text-3xl font-extrabold mb-3">Partner Resmi AmikomEventHub</h2>
+        <p class="text-slate-500 max-w-2xl mx-auto">
+            Kami bekerja bersama partner terpercaya untuk menghadirkan event berkualitas bagi pengguna.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+        @forelse($partners as $partner)
+            <div class="bg-white rounded-3xl border border-slate-100 shadow-sm p-6 flex flex-col items-center gap-4 text-center">
+                <img src="{{ asset('uploads/'.$partner->logo_url) }}" alt="Logo {{ $partner->name }}"
+                     class="h-24 object-contain">
+                <div class="text-lg font-semibold text-slate-800">{{ $partner->name }}</div>
+            </div>
+        @empty
+            <div class="col-span-full text-center text-slate-500 py-10 bg-white rounded-3xl border border-slate-100">
+                Belum ada partner tersedia.
+            </div>
+        @endforelse
+    </div>
+</section>
+
+<section id="about" class="bg-slate-100 py-20">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+        <h2 class="text-3xl font-extrabold mb-4">Tentang Kami</h2>
+        <p class="text-slate-600 max-w-3xl mx-auto leading-relaxed">
+            AmikomEventHub adalah platform event untuk menyatukan komunitas, pelajar, dan penyelenggara.
+            Kami memudahkan pengguna mencari event, memesan tiket, dan mendapatkan informasi kategori terbaik.
+        </p>
+    </div>
 </section>
 
 @endsection

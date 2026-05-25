@@ -19,13 +19,14 @@ use App\Http\Controllers\Admin\EventController as AdminEventResourceController;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/', [HomeController::class, 'index']);
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::get('/event-detail', [EventController::class, 'show']);
+Route::get('/event/{event}', [EventController::class, 'show'])->name('event.show');
 
-Route::get('/checkout', [EventController::class, 'checkout']);
+Route::get('/checkout/{event}', [EventController::class, 'checkout'])->name('checkout');
+Route::post('/checkout/{event}', [EventController::class, 'processCheckout'])->name('checkout.process');
 
-Route::get('/ticket', [TicketController::class, 'index']);
+Route::get('/ticket/{transaction}', [TicketController::class, 'show'])->name('ticket.show');
 
 /*
 |--------------------------------------------------------------------------
@@ -67,6 +68,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::get('/categories', [CategoryController::class, 'index'])
         ->name('categories.index');
+
+    Route::post('/categories', [CategoryController::class, 'store'])
+        ->name('categories.store');
+
+    Route::put('/categories/{category}', [CategoryController::class, 'update'])
+        ->name('categories.update');
+
+    Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])
+        ->name('categories.destroy');
 
     Route::get('/transactions', [AdminTransactionsController::class, 'index'])
         ->name('transactions.index');
