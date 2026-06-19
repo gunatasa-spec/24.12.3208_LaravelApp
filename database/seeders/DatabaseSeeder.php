@@ -19,7 +19,15 @@ class DatabaseSeeder extends Seeder
             'role' => 'admin',
         ]);
 
-        // 2. Insert Kategori Event
+        // 2. Akun User Biasa
+        User::create([
+            'name' => 'User Biasa',
+            'email' => 'user@amikom.ac.id',
+            'password' => bcrypt('password'),
+            'role' => 'user',
+        ]);
+
+        // 3. Insert Kategori Event
         $categoryIT = Category::firstOrCreate([
             'name' => 'Seminar IT',
             'slug' => 'seminar-it',

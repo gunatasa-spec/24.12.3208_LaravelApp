@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Event;
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class EventController extends Controller
 {
@@ -39,18 +40,18 @@ class EventController extends Controller
         $validated = $request->validate([
             'category_id' => 'required|exists:categories,id',
             'title' => 'required|string|max:255',
-            'description' => 'required|string',
+            'description' => 'nullable|string',
             'date' => 'required|date',
             'location' => 'required|string|max:255',
-            'price' => 'required|numeric',
-            'stock' => 'required|integer',
+            'price' => 'required|numeric|min:0',
+            'stock' => 'required|integer|min:1',
             'poster_path' => 'nullable|image|max:2048',
         ]);
 
         // Upload gambar (opsional)
         if ($request->hasFile('poster_path')) {
             $validated['poster_path'] = $request->file('poster_path')
-                ->store('events', 'public');
+                ->store('posters', 'public');
         }
 
         Event::create($validated);
@@ -85,18 +86,22 @@ class EventController extends Controller
         $validated = $request->validate([
             'category_id' => 'required|exists:categories,id',
             'title' => 'required|string|max:255',
-            'description' => 'required|string',
+            'description' => 'nullable|string',
             'date' => 'required|date',
             'location' => 'required|string|max:255',
-            'price' => 'required|numeric',
-            'stock' => 'required|integer',
+            'price' => 'required|numeric|min:0',
+            'stock' => 'required|integer|min:1',
             'poster_path' => 'nullable|image|max:2048',
         ]);
 
         // Upload gambar (opsional)
         if ($request->hasFile('poster_path')) {
+            if ($event->poster_path) {
+                Storage::disk('public')->delete($event->poster_path);
+            }
+
             $validated['poster_path'] = $request->file('poster_path')
-                ->store('events', 'public');
+                ->store('posters', 'public');
         }
 
         $event->update($validated);
@@ -110,6 +115,10 @@ class EventController extends Controller
      */
     public function destroy(Event $event)
     {
+        if ($event->poster_path) {
+            Storage::disk('public')->delete($event->poster_path);
+        }
+
         $event->delete();
 
         return redirect()->route('admin.events.index')

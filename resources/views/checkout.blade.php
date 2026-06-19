@@ -3,7 +3,7 @@
 @section('content')
 <main class="max-w-3xl mx-auto px-6 py-20">
     <div class="mb-12">
-        <a href="{{ route('event.show', $event) }}" class="text-indigo-600 font-bold flex items-center gap-2 mb-6">
+        <a href="{{ route('events.show', $event) }}" class="text-indigo-600 font-bold flex items-center gap-2 mb-6">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
             </svg>
@@ -55,7 +55,7 @@
                         class="w-full px-5 py-4 bg-white border-2 border-slate-100 rounded-2xl focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-600 outline-none transition font-medium"
                         required>
                     @error('customer_name')
-                        <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>
+                    <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>
                     @enderror
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -68,7 +68,7 @@
                         <p class="text-[10px] text-slate-400 mt-2 font-bold uppercase tracking-tighter">*E-Ticket
                             akan dikirim ke email ini</p>
                         @error('customer_email')
-                            <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>
+                        <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>
                         @enderror
                     </div>
                     <div>
@@ -78,7 +78,7 @@
                             class="w-full px-5 py-4 bg-white border-2 border-slate-100 rounded-2xl focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-600 outline-none transition font-medium"
                             required>
                         @error('customer_phone')
-                            <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>
+                        <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>
                         @enderror
                     </div>
                 </div>

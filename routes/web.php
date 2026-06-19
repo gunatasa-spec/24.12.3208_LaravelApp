@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\AdminEventController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\AdminTransactionsController;
+use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\EventController as AdminEventResourceController;
 
 /*
@@ -21,7 +22,7 @@ use App\Http\Controllers\Admin\EventController as AdminEventResourceController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::get('/event/{event}', [EventController::class, 'show'])->name('event.show');
+Route::get('/events/{event}', [EventController::class, 'show'])->name('events.show');
 
 Route::get('/checkout/{event}', [EventController::class, 'checkout'])->name('checkout');
 Route::post('/checkout/{event}', [EventController::class, 'processCheckout'])->name('checkout.process');
@@ -60,32 +61,43 @@ Route::delete('/admin/partners/{id}', [PartnerController::class, 'destroy'])
 
 Route::prefix('admin')->name('admin.')->group(function () {
 
-    Route::get('/dashboard', [DashboardController::class, 'index'])
-        ->name('dashboard');
+    Route::get('login', [AuthController::class, 'showLogin'])
+        ->name('login');
 
-    Route::get('/events', [AdminEventController::class, 'index'])
-        ->name('events.index');
+    Route::post('login', [AuthController::class, 'login'])
+        ->name('login.post');
 
-    Route::get('/categories', [CategoryController::class, 'index'])
-        ->name('categories.index');
+    Route::post('logout', [AuthController::class, 'logout'])
+        ->name('logout');
 
-    Route::post('/categories', [CategoryController::class, 'store'])
-        ->name('categories.store');
+    Route::middleware(['auth', 'admin'])->group(function () {
+        Route::get('dashboard', [DashboardController::class, 'index'])
+            ->name('dashboard');
 
-    Route::put('/categories/{category}', [CategoryController::class, 'update'])
-        ->name('categories.update');
+        Route::get('events', [AdminEventController::class, 'index'])
+            ->name('events.index');
 
-    Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])
-        ->name('categories.destroy');
+        Route::get('categories', [CategoryController::class, 'index'])
+            ->name('categories.index');
 
-    Route::get('/transactions', [AdminTransactionsController::class, 'index'])
-        ->name('transactions.index');
+        Route::post('categories', [CategoryController::class, 'store'])
+            ->name('categories.store');
 
-    /*
-    |--------------------------------------------------------------------------
-    | Resource Controller (CRUD)
-    |--------------------------------------------------------------------------
-    */
+        Route::put('categories/{category}', [CategoryController::class, 'update'])
+            ->name('categories.update');
 
-    Route::resource('events', AdminEventResourceController::class);
+        Route::delete('categories/{category}', [CategoryController::class, 'destroy'])
+            ->name('categories.destroy');
+
+        Route::get('transactions', [AdminTransactionsController::class, 'index'])
+            ->name('transactions.index');
+
+        /*
+        |--------------------------------------------------------------------------
+        | Resource Controller (CRUD)
+        |--------------------------------------------------------------------------
+        */
+
+        Route::resource('events', AdminEventResourceController::class);
+    });
 });

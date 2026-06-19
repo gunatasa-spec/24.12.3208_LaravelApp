@@ -19,7 +19,7 @@
 
         <div class="flex gap-4">
             <a href="#events"
-               class="px-8 py-4 bg-indigo-600 text-white rounded-2xl font-bold text-lg">
+                class="px-8 py-4 bg-indigo-600 text-white rounded-2xl font-bold text-lg">
                 Mulai Jelajah
             </a>
         </div>
@@ -27,7 +27,7 @@
 
     <div class="flex-1">
         <img src="{{ asset('assets/concert.png') }}"
-             class="rounded-[2rem] shadow-2xl w-full object-cover">
+            class="rounded-[2rem] shadow-2xl w-full object-cover">
     </div>
 </section>
 
@@ -46,17 +46,17 @@
     <div class="mb-10 flex flex-wrap gap-3 justify-center">
 
         <a href="/"
-           class="px-4 py-2 rounded-xl font-semibold transition
+            class="px-4 py-2 rounded-xl font-semibold transition
            {{ request('category') ? 'bg-gray-200' : 'bg-indigo-600 text-white' }}">
             Semua Kategori
         </a>
 
         @foreach($categories as $cat)
-            <a href="/?category={{ $cat->slug }}"
-               class="px-4 py-2 rounded-xl font-semibold transition
+        <a href="/?category={{ $cat->slug }}"
+            class="px-4 py-2 rounded-xl font-semibold transition
                {{ request('category') == $cat->slug ? 'bg-indigo-600 text-white' : 'bg-indigo-100 text-indigo-700' }}">
-                {{ $cat->name }}
-            </a>
+            {{ $cat->name }}
+        </a>
         @endforeach
 
     </div>
@@ -70,9 +70,9 @@
         </p>
         <div class="flex flex-wrap justify-center gap-3">
             @foreach($categories as $cat)
-                <span class="px-4 py-2 rounded-full bg-slate-100 text-slate-700 font-medium">
-                    {{ $cat->name }}
-                </span>
+            <span class="px-4 py-2 rounded-full bg-slate-100 text-slate-700 font-medium">
+                {{ $cat->name }}
+            </span>
             @endforeach
         </div>
     </section>
@@ -143,42 +143,42 @@
         <!-- ========================= -->
 
         @forelse($events as $event)
-            <div class="group bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl overflow-hidden">
+        <div class="group bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl overflow-hidden">
 
-                <div class="relative aspect-[3/4]">
-<img src="{{ $event->poster_url }}"
-                         class="w-full h-full object-cover">
-                    
-                    <div class="absolute top-4 left-4 bg-white px-3 py-1 text-xs font-bold text-indigo-600 rounded">
-                        {{ $event->category->name ?? 'Tanpa Kategori' }}
-                    </div>
+            <div class="relative aspect-[3/4]">
+                <img src="{{ $event->poster_url }}"
+                    class="w-full h-full object-cover">
+
+                <div class="absolute top-4 left-4 bg-white px-3 py-1 text-xs font-bold text-indigo-600 rounded">
+                    {{ $event->category->name ?? 'Tanpa Kategori' }}
                 </div>
-
-                <div class="p-6">
-                    <h3 class="text-xl font-bold mb-2">
-                        {{ $event->title }}
-                    </h3>
-
-                    <p class="text-sm text-gray-500 mb-3">
-                        {{ \Carbon\Carbon::parse($event->date)->format('d M Y H:i') }}
-                    </p>
-
-                    <div class="flex justify-between">
-                        <span class="text-xl font-bold text-indigo-600">
-                            Rp {{ number_format($event->price, 0, ',', '.') }}
-                        </span>
-
-                        <a href="{{ route('event.show', $event) }}" class="text-indigo-600">
-                            Detail
-                        </a>
-                    </div>
-                </div>
-
             </div>
+
+            <div class="p-6">
+                <h3 class="text-xl font-bold mb-2">
+                    {{ $event->title }}
+                </h3>
+
+                <p class="text-sm text-gray-500 mb-3">
+                    {{ \Carbon\Carbon::parse($event->date)->format('d M Y H:i') }}
+                </p>
+
+                <div class="flex justify-between">
+                    <span class="text-xl font-bold text-indigo-600">
+                        Rp {{ number_format($event->price, 0, ',', '.') }}
+                    </span>
+
+                    <a href="{{ route('events.show', $event) }}" class="text-indigo-600">
+                        Detail
+                    </a>
+                </div>
+            </div>
+
+        </div>
         @empty
-            <p class="col-span-3 text-center text-gray-500">
-                Tidak ada event
-            </p>
+        <p class="col-span-3 text-center text-gray-500">
+            Tidak ada event
+        </p>
         @endforelse
 
     </div>
@@ -196,15 +196,15 @@
 
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
         @forelse($partners as $partner)
-            <div class="bg-white rounded-3xl border border-slate-100 shadow-sm p-6 flex flex-col items-center gap-4 text-center">
-                <img src="{{ asset('uploads/'.$partner->logo_url) }}" alt="Logo {{ $partner->name }}"
-                     class="h-24 object-contain">
-                <div class="text-lg font-semibold text-slate-800">{{ $partner->name }}</div>
-            </div>
+        <div class="bg-white rounded-3xl border border-slate-100 shadow-sm p-6 flex flex-col items-center gap-4 text-center">
+            <img src="{{ asset('uploads/'.$partner->logo_url) }}" alt="Logo {{ $partner->name }}"
+                class="h-24 object-contain">
+            <div class="text-lg font-semibold text-slate-800">{{ $partner->name }}</div>
+        </div>
         @empty
-            <div class="col-span-full text-center text-slate-500 py-10 bg-white rounded-3xl border border-slate-100">
-                Belum ada partner tersedia.
-            </div>
+        <div class="col-span-full text-center text-slate-500 py-10 bg-white rounded-3xl border border-slate-100">
+            Belum ada partner tersedia.
+        </div>
         @endforelse
     </div>
 </section>

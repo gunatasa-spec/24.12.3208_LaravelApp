@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Event;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
@@ -12,7 +13,9 @@ class EventController extends Controller
     // Halaman detail event
     public function show(Event $event)
     {
-        return view('event-detail', compact('event'));
+        $categories = Category::all();
+
+        return view('event-detail', compact('event', 'categories'));
     }
 
     // Halaman checkout
@@ -24,7 +27,7 @@ class EventController extends Controller
     public function processCheckout(Request $request, Event $event)
     {
         if ($event->stock <= 0) {
-            return redirect()->route('event.show', $event)
+            return redirect()->route('events.show', $event)
                 ->with('error', 'Maaf, tiket untuk event ini sudah habis.');
         }
 
@@ -34,9 +37,9 @@ class EventController extends Controller
             'customer_phone' => 'required|string|max:20',
         ]);
 
-        $orderId = 'TRX-'.strtoupper(Str::random(6));
+        $orderId = 'TRX-' . strtoupper(Str::random(6));
         while (Transaction::where('order_id', $orderId)->exists()) {
-            $orderId = 'TRX-'.strtoupper(Str::random(6));
+            $orderId = 'TRX-' . strtoupper(Str::random(6));
         }
 
         $totalPrice = $event->price + 5000;
