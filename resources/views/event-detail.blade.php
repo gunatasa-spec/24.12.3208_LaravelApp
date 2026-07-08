@@ -3,11 +3,11 @@
 @section('content')
 <main class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-3 gap-12">
     @if(session('error'))
-        <div class="lg:col-span-3 mb-6">
-            <div class="rounded-3xl bg-rose-50 border border-rose-100 px-6 py-4 text-rose-700 shadow-sm">
-                {{ session('error') }}
-            </div>
+    <div class="lg:col-span-3 mb-6">
+        <div class="rounded-3xl bg-rose-50 border border-rose-100 px-6 py-4 text-rose-700 shadow-sm">
+            {{ session('error') }}
         </div>
+    </div>
     @endif
 
     <!-- Left: Poster -->
