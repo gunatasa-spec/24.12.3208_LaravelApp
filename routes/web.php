@@ -32,6 +32,7 @@ Route::get('/payment/{order_id}', [CheckoutController::class, 'payment'])->name(
 Route::get('/success/{order_id}', [CheckoutController::class, 'success'])->name('checkout.success');
 
 Route::get('/ticket/{transaction}', [TicketController::class, 'show'])->name('ticket.show');
+Route::post('/midtrans/callback', [\App\Http\Controllers\MidtransWebhookController::class, 'handle']);
 
 /*
 |--------------------------------------------------------------------------
